@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Table Header Assignment</title>
+    <style>
+        /* 1. Background Gradient */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #f0147a, #3b14a7); /* Pink to Purple gradient */
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* 2. Main Wrapper */
+        .table-wrapper {
+            width: 85%;
+            max-width: 850px;
+            background-color: #00c49f; /* Exact Teal Color */
+            border-radius: 10px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 450px; /* Table ki height restrict ki hai taaki scroll dikhe */
+        }
+
+        /* 3. Title Section */
+        .table-title {
+            padding: 30px;
+            text-align: center;
+            color: white;
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* 4. Scrollable Area */
+        .scroll-container {
+            overflow-y: auto;
+            background-color: rgba(255, 255, 255, 0.1); /* Halka white tint background */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+
+        /* 5. Fixed Header Logic */
+        thead th {
+            position: sticky;
+            top: 0;
+            background-color: #00b391; /* Header ko thoda sa alag teal shade diya */
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            z-index: 2;
+        }
+
+        /* 6. Body Cells */
+        td {
+            padding: 15px 20px;
+            font-size: 14px;
+            font-weight: 400;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Last row ka border hatane ke liye */
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Column alignments */
+        .text-right {
+            text-align: right;
+        }
+
+        /* Custom Scrollbar for better look */
+        .scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="table-wrapper">
+        <div class="table-title">Fixed Table Header</div>
+        
+        <div class="scroll-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>COMPANY</th>
+                        <th class="text-right">PRICE</th>
+                        <th class="text-right">CHANGE</th>
+                        <th class="text-right">CHANGE %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AUSTRALIAN COMPANY</td>
+                        <td class="text-right">$1.38</td>
+                        <td class="text-right">+2.01</td>
+                        <td class="text-right">-0.36%</td>
+                    </tr>
+                    <tr>
+                        <td>AUSENCO</td>
+                        <td class="text-right">$2.38</td>
+                        <td class="text-right">-0.01</td>
+                        <td class="text-right">-1.36%</td>
+                    </tr>
+                    <tr>
+                        <td>ADELAIDE</td>
+                        <td class="text-right">$3.22</td>
+                        <td class="text-right">+0.01</td>
+                        <td class="text-right">+1.36%</td>
+                    </tr>
+                    <tr>
+                        <td>ADITYA BIRLA</td>
+                        <td class="text-right">$1.02</td>
+                        <td class="text-right">-1.01</td>
+                        <td class="text-right">+2.36%</td>
+                    </tr>
+                    <tr>
+                        <td>AUSTRALIAN COMPANY</td>
+                        <td class="text-right">$1.38</td>
+                        <td class="text-right">+2.01</td>
+                        <td class="text-right">-0.36%</td>
+                    </tr>
+                    <tr>
+                        <td>AUSENCO</td>
+                        <td class="text-right">$2.38</td>
+                        <td class="text-right">-0.01</td>
+                        <td class="text-right">-1.36%</td>
+                    </tr>
+                    <tr>
+                        <td>ADELAIDE</td>
+                        <td class="text-right">$3.22</td>
+                        <td class="text-right">+0.01</td>
+                        <td class="text-right">+1.36%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
